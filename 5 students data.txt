@@ -1,0 +1,140 @@
+Here’s a simple Student Data Manager program in Python that:
+
+Stores data for 5 students using dictionaries
+
+Calculates and prints the topper
+
+Calculates class average
+
+Assigns grades
+
+ Student Data Manager (Python Program)               # Function to assign grade based on average marks
+def assign_grade(avg):
+    if avg >= 90:
+        return 'A+'
+    elif avg >= 80:
+        return 'A'
+    elif avg >= 70:
+        return 'B'
+    elif avg >= 60:
+        return 'C'
+    elif avg >= 50:
+        return 'D'
+    else:
+        return 'F'
+
+students = []
+
+# Input data for 5 students
+for i in range(5):
+    print(f"\nEnter details for Student {i+1}")
+    name = input("Name: ")
+    marks1 = float(input("Marks in Subject 1: "))
+    marks2 = float(input("Marks in Subject 2: "))
+    marks3 = float(input("Marks in Subject 3: "))
+    
+    average = (marks1 + marks2 + marks3) / 3
+    grade = assign_grade(average)
+    
+    student = {
+        "name": name,
+        "marks": [marks1, marks2, marks3],
+        "average": average,
+        "grade": grade
+    }
+    
+    students.append(student)
+
+# Find topper
+topper = max(students, key=lambda x: x["average"])
+
+# Calculate class average
+class_average = sum(student["average"] for student in students) / len(students)
+
+# Display results
+print("\n--- Student Results ---")
+for student in students:
+    print(f"Name: {student['name']}")
+    print(f"Average: {student['average']:.2f}")
+    print(f"Grade: {student['grade']}")
+    print("----------------------")
+
+print(f"\nTopper: {topper['name']} with average {topper['average']:.2f}")
+print(f"Class Average: {class_average:.2f}")
+
+What This Program Does
+
+Uses a list of dictionaries to store student data
+
+Calculates each student’s average marks
+
+Assigns grades automatically
+
+Finds the topper using max() function
+
+Computes the overall class average
+Manager
+🎯 Objective:
+
+Store data of 5 students using dictionary
+
+Find Topper
+
+Calculate Class Average
+
+Assign Grades
+
+# Store data of 5 students in a dictionary
+students = {
+    "Aisha": 85,
+    "Rahul": 92,
+    "Sneha": 78,
+    "Arjun": 88,
+    "Meera": 95
+}
+
+# Find Topper
+topper = max(students, key=students.get)
+print("Topper:", topper, "-", students[topper])
+
+# Calculate Class Average
+total_marks = sum(students.values())
+average = total_marks / len(students)
+print("Class Average:", average)
+
+# Assign Grades
+print("\nGrades:")
+for name, marks in students.items():
+    if marks >= 90:
+        grade = "A"
+    elif marks >= 80:
+        grade = "B"
+    elif marks >= 70:
+        grade = "C"
+    else:
+        grade = "D"
+    
+    print(name, ":", grade)
+
+
+Output Example
+Topper: Meera - 95
+Class Average: 87.6
+
+Grades:
+Aisha : B
+Rahul : A
+Sneha : C
+Arjun : B
+Meera : A
+
+
+Simple Explanation
+
+Dictionary → Stores student name and marks.
+
+max() → Finds student with highest marks.
+
+sum() / len() → Calculates average.
+
+if-elif → Assigns grade based on marks
